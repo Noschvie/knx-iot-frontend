@@ -9,12 +9,10 @@ Unreleased
 ----------
 
 ### Added
-- Internationalization (i18n) support via `@ngx-translate/core` v18, with English and German translations (#1)
-  - Language resolution on startup: stored preference → browser language → English fallback
-  - DE/EN language button in the toolbar, persisted across sessions
-  - Developer documentation for adding translations and new languages (`docs/internationalization.md`)
+- UI texts in `src/assets/i18n/de.json`, loaded via `@ngx-translate/core` v18 (`docs/internationalization.md`)
 
 ### Changed
+- Make the UI German only, without language switcher or browser language detection
 - Reduce the frontend to the raffstore page; `/` and unknown routes redirect to `/raffstores`
 - Replace the sidebar layout with a plain toolbar
 - Bootstrap now uses `platformBrowser()` from `@angular/platform-browser`
@@ -27,10 +25,6 @@ Unreleased
 
 ### Security
 - BFF no longer proxies the native gateway API (`/api/v2/*`) and WebSocket (`/messaging/ws`), which were reachable without caller authentication
-
-### Known limitations
-- The raffstore overview page still contains hard-coded German labels
-- Translation key parity between languages is currently checked manually; no automated CI check exists yet
 
 Guidelines
 ----------

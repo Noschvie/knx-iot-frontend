@@ -1,6 +1,4 @@
-import { Component, inject } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
-import { SUPPORTED_LANGUAGES, SupportedLanguage, LANGUAGE_STORAGE_KEY } from '@core/i18n/i18n.constants';
+import { Component } from '@angular/core';
 
 @Component({
   standalone: false,
@@ -8,13 +6,6 @@ import { SUPPORTED_LANGUAGES, SupportedLanguage, LANGUAGE_STORAGE_KEY } from '@c
   template: `
     <mat-toolbar class="top-bar">
       <span class="toolbar-title">{{ 'common.appName' | translate }}</span>
-      <span class="spacer"></span>
-      <button mat-button
-              [attr.aria-label]="'language.switch' | translate"
-              [title]="'language.switch' | translate"
-              (click)="switchLanguage()">
-        {{ nextLanguage.toUpperCase() }}
-      </button>
     </mat-toolbar>
 
     <main class="page-content">
@@ -33,10 +24,6 @@ import { SUPPORTED_LANGUAGES, SupportedLanguage, LANGUAGE_STORAGE_KEY } from '@c
       font-weight: 500;
     }
 
-    .spacer {
-      flex: 1;
-    }
-
     .page-content {
       padding: 24px;
     }
@@ -48,18 +35,4 @@ import { SUPPORTED_LANGUAGES, SupportedLanguage, LANGUAGE_STORAGE_KEY } from '@c
     }
   `]
 })
-export class MainLayoutComponent {
-  private readonly translate = inject(TranslateService);
-
-  /** Language the toolbar button switches to. */
-  get nextLanguage(): SupportedLanguage {
-    const index = SUPPORTED_LANGUAGES.indexOf(this.translate.currentLang() as SupportedLanguage);
-    return SUPPORTED_LANGUAGES[(index + 1) % SUPPORTED_LANGUAGES.length];
-  }
-
-  switchLanguage(): void {
-    const lang = this.nextLanguage;
-    localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
-    this.translate.use(lang).subscribe();
-  }
-}
+export class MainLayoutComponent {}

@@ -2,9 +2,6 @@
   "common": {
     "appName": "KNX IoT"
   },
-  "language": {
-    "switch": "Sprache wechseln"
-  },
   "raffstore": {
     "title": "Raffstore Steuerung",
     "subtitle": "EG/OG – Prototype",

@@ -52,33 +52,9 @@ Please keep Pull Requests focused on a single topic whenever possible.
 
 ---
 
-# Internationalization (i18n)
+# UI Texts
 
-The project uses **i18next** for all user-facing text.
-
-### Guidelines
-
-- Never hard-code visible UI strings.
-- Always use translation keys.
-- Keep translation keys descriptive.
-- Reuse existing keys whenever possible.
-- Update all supported languages when adding new UI elements.
-
-Example:
-
-✅ Good
-
-```tsx
-const { t } = useTranslation();
-
-<Button>{t("devices.add")}</Button>
-```
-
-❌ Avoid
-
-```tsx
-<Button>Add Device</Button>
-```
+The UI is German only. Texts are loaded from `src/assets/i18n/de.json` via `ngx-translate`.
 
 For additional information see:
 
@@ -115,9 +91,8 @@ Before submitting a Pull Request, please verify that:
 - [ ] The project builds successfully.
 - [ ] New functionality has been tested.
 - [ ] No debug code remains.
-- [ ] No visible UI strings are hard-coded.
 - [ ] Documentation has been updated where appropriate.
-- [ ] Translation files have been updated if necessary.
+- [ ] `src/assets/i18n/de.json` has been updated if necessary.
 
 ---
 

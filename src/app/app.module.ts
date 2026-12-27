@@ -12,7 +12,7 @@ import { LayoutModule } from '@features/layout/layout.module';
 import { ConfigService } from '@core/config/config.service';
 import { LoggerService } from '@shared/services/logger.service';
 import { translateHttpLoaderProviders } from '@core/i18n/translate-http-loader.provider';
-import { DEFAULT_LANGUAGE, resolveInitialLanguage } from '@core/i18n/i18n.constants';
+import { APP_LANGUAGE } from '@core/i18n/i18n.constants';
 
 @NgModule({
     declarations: [AppComponent],
@@ -25,8 +25,8 @@ import { DEFAULT_LANGUAGE, resolveInitialLanguage } from '@core/i18n/i18n.consta
     providers: [
         provideHttpClient(withInterceptorsFromDi()),
         provideTranslateService({
-            lang: DEFAULT_LANGUAGE,
-            fallbackLang: DEFAULT_LANGUAGE,
+            lang: APP_LANGUAGE,
+            fallbackLang: APP_LANGUAGE,
             loader: translateHttpLoaderProviders()
         }),
         // Initialize LoggerService FIRST, before any other config
@@ -35,12 +35,10 @@ import { DEFAULT_LANGUAGE, resolveInitialLanguage } from '@core/i18n/i18n.consta
             inject(LoggerService);
             return Promise.resolve();
         }),
-        // Resolve and activate the user's language before the app renders,
-        // so there is no flash of untranslated / wrong-language content.
+        // Load the German texts before the app renders,
+        // so there is no flash of raw translation keys.
         provideAppInitializer(() => {
-            const translate = inject(TranslateService);
-            const lang = resolveInitialLanguage(translate.getBrowserLang());
-            return firstValueFrom(translate.use(lang));
+            return firstValueFrom(inject(TranslateService).use(APP_LANGUAGE));
         }),
         // Then load configuration
         provideAppInitializer(() => firstValueFrom(inject(ConfigService).loadConfig()))
