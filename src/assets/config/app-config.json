@@ -1,6 +1,3 @@
 {
-  "apiBase": "",
-  "wsBase": "",
-  "clientId": "knx-default-client",
-  "clientSecret": "change-me-in-production"
+  "apiBase": ""
 }

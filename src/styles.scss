@@ -30,16 +30,3 @@ html, body {
   color: #212121;
 }
 
-// Login-Seite: Card soll heller sein als der Hintergrund
-.login-card {
-  background-color: white !important;
-}
-
-// Ensure form fields are visible with outline appearance
-mat-form-field.mat-mdc-form-field {
-  .mdc-notched-outline .mdc-notched-outline__leading,
-  .mdc-notched-outline .mdc-notched-outline__notch,
-  .mdc-notched-outline .mdc-notched-outline__trailing {
-    border-color: #999 !important;
-  }
-}

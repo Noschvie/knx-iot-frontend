@@ -15,8 +15,7 @@ bff/
 │   │   ├── gateway.service.ts   # KNX Gateway communication
 │   │   └── raffstore.service.ts # Business logic & commands
 │   └── routes/
-│       ├── raffstore.routes.ts      # REST API endpoints
-│       └── gateway-proxy.ts         # Same-origin gateway REST/WS proxy
+│       └── raffstore.routes.ts  # REST API endpoints
 ├── package.json
 ├── tsconfig.json
 └── .env.example
@@ -76,11 +75,13 @@ NODE_ENV=development                # Node environment
 ```
 Request Flow:
 1. Browser → nginx frontend (same-origin)
-2. nginx proxies /api/, /info and /messaging/ to the BFF
+2. nginx proxies /api/ and /info to the BFF
 3. BFF obtains gateway OAuth tokens using CLIENT_ID/CLIENT_SECRET
-4. BFF injects read tokens for safe methods and write tokens for mutations
-5. BFF proxies native gateway REST (/api/v2/*) and WebSocket (/messaging/ws) to GATEWAY_URL
-6. Raffstore routes continue to serve domain-specific commands and SSE events
+4. BFF uses the read token for queries and the write token for commands
+5. Raffstore routes serve domain-specific commands and SSE events
+
+The native gateway API (/api/v2/*) and WebSocket (/messaging/ws) are not
+exposed to the browser; only the BFF itself talks to them.
 ```
 
 ## 🧪 Testing
@@ -102,7 +103,7 @@ curl -N http://localhost:3000/api/raffstores/events
 - **express** - Web framework
 - **cors** - CORS middleware for local/direct BFF development
 - **axios** - HTTP client for gateway communication
-- **http-proxy-middleware** - Native gateway REST/WebSocket proxy
+- **ws** - WebSocket client for KNX status feedback
 - **dotenv** - Environment variables
 
 ## 🐛 Troubleshooting
