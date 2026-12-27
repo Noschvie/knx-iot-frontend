@@ -4,8 +4,8 @@
 mkdir -p /usr/share/nginx/html/assets/config
 
 # Write Angular runtime config (both paths so the local fallback does not serve the SPA HTML).
-# apiBase/wsBase are empty: the frontend talks same-origin to the BFF, which proxies the gateway.
-CONFIG_JSON='{"apiBase":"","wsBase":""}'
+# apiBase is empty: the frontend talks same-origin to the BFF.
+CONFIG_JSON='{"apiBase":""}'
 
 echo "$CONFIG_JSON" > /usr/share/nginx/html/assets/config/app-config.json
 echo "$CONFIG_JSON" > /usr/share/nginx/html/assets/config/app-config.local.json

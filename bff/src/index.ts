@@ -11,7 +11,6 @@ import { TokenService } from './services/token.service';
 import { RaffstoreService } from './services/raffstore.service';
 import { StatusReceiverService } from './services/status-receiver.service';
 import { createRaffstoreRouter } from './routes/raffstore.routes';
-import { createGatewayApiProxy, createGatewayWsProxy } from './routes/gateway-proxy';
 import { DEFAULT_RAFFSTORE_CONFIG, loadRaffstoreConfig } from './config/raffstore-config';
 import { BFFResponse } from './models';
 import { RaffstoreDatapoints } from './models';
@@ -37,20 +36,6 @@ let statusReceiver: StatusReceiverService | null = null;
 
 // Raffstore configuration loaded from the mounted file (with built-in fallback)
 let raffstoreConfig: RaffstoreDatapoints[] = DEFAULT_RAFFSTORE_CONFIG;
-
-/**
- * Returns a currently valid gateway token for proxied requests.
- */
-const getGatewayToken = (write: boolean): string | null => {
-  if (!tokenService) {
-    return null;
-  }
-  return write ? tokenService.getWriteToken() : tokenService.getReadToken();
-};
-
-// Proxy native gateway traffic through the BFF (token injected server-side)
-const gatewayApiProxy = createGatewayApiProxy(GATEWAY_URL, getGatewayToken);
-const gatewayWsProxy = createGatewayWsProxy(GATEWAY_URL, getGatewayToken);
 
 /**
  * Initialize BFF services
@@ -157,18 +142,6 @@ app.get('/config/raffstore', (req: Request, res: Response) => {
  * Setup Routes
  */
 
-// Forward the native gateway REST API (/api/v2/*) and messaging WebSocket
-app.use((req, res, next) => {
-  gatewayApiProxy
-    .then((proxy) => proxy(req, res, next))
-    .catch(next);
-});
-app.use((req, res, next) => {
-  gatewayWsProxy
-    .then((proxy) => proxy(req, res, next))
-    .catch(next);
-});
-
 app.use('/api', (req: Request, res: Response, next) => {
   if (!raffstoreService) {
     return res.status(503).json({
@@ -212,16 +185,12 @@ async function start(): Promise<void> {
   try {
     await initializeServices();
 
-    const wsProxy = await gatewayWsProxy;
-    const server = app.listen(PORT, () => {
+    app.listen(PORT, () => {
       console.log(`[BFF] Server running on http://localhost:${PORT}`);
       console.log(`[BFF] Raffstores API: http://localhost:${PORT}/api/raffstores`);
       console.log(`[BFF] Health check: http://localhost:${PORT}/health`);
       console.log(`[BFF] Info: http://localhost:${PORT}/info`);
     });
-
-    // Proxy WebSocket upgrades (/messaging/ws) to the gateway
-    server.on('upgrade', wsProxy.upgrade);
   } catch (error) {
     console.error('[BFF] Failed to start server:', error);
     process.exit(1);

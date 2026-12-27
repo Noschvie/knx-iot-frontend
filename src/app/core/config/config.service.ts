@@ -4,7 +4,6 @@ import { Observable, tap, catchError } from 'rxjs';
 
 export interface AppConfig {
     apiBase: string;
-    wsBase: string;
 }
 
 export interface ApiInfo {
@@ -49,7 +48,7 @@ export class ConfigService {
     /**
      * Get base URL for API calls.
      * Empty string means same-origin: the browser talks to the BFF, which is
-     * served by nginx on the same host and proxies gateway traffic.
+     * served by nginx on the same host.
      */
     getApiBase(): string {
         return this.config?.apiBase ?? '';
@@ -61,19 +60,6 @@ export class ConfigService {
      */
     getApiEndpoint(): string {
         return `${this.getApiBase()}${API_VERSION}`;
-    }
-
-    /**
-     * Get the WebSocket base URL. Falls back to the current origin (same-origin)
-     * when no explicit wsBase is configured, since the BFF proxies /messaging/ws.
-     */
-    getWebSocketBase(): string {
-        const configured = this.config?.wsBase;
-        if (configured) {
-            return configured;
-        }
-        const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-        return `${protocol}//${window.location.host}`;
     }
 
     /**

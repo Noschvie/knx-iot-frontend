@@ -11,20 +11,25 @@ Unreleased
 ### Added
 - Internationalization (i18n) support via `@ngx-translate/core` v18, with English and German translations (#1)
   - Language resolution on startup: stored preference → browser language → English fallback
-  - Language switcher on the Settings page, persisted across sessions
-  - Translated: navigation, logs page, error messages (login, dashboard, monitor)
+  - DE/EN language button in the toolbar, persisted across sessions
   - Developer documentation for adding translations and new languages (`docs/internationalization.md`)
 
 ### Changed
-- Settings page now has real functionality (language switcher) instead of a placeholder
+- Reduce the frontend to the raffstore page; `/` and unknown routes redirect to `/raffstores`
+- Replace the sidebar layout with a plain toolbar
 - Bootstrap now uses `platformBrowser()` from `@angular/platform-browser`
 
 ### Removed
+- Dashboard, monitor, datapoints, devices, locations, functions, charts, history, logs, settings, setup and login pages, including their services and models
+- Logout button (it only navigated to the dashboard)
+- Unused `echarts` and `ngx-echarts` dependencies and the Material Icons font
 - Deprecated `@angular/platform-browser-dynamic` and unused `@angular/animations` dependencies
 
+### Security
+- BFF no longer proxies the native gateway API (`/api/v2/*`) and WebSocket (`/messaging/ws`), which were reachable without caller authentication
+
 ### Known limitations
-- CSV export headers in the logs page remain hardcoded in German, independent of the UI language
-- The backend's login error response (`error_description`) is returned as plain English text rather than an error code, so it cannot be localized on the frontend without a backend change
+- The raffstore overview page still contains hard-coded German labels
 - Translation key parity between languages is currently checked manually; no automated CI check exists yet
 
 Guidelines
